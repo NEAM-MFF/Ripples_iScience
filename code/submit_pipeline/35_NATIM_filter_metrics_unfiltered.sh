@@ -9,7 +9,7 @@
 #SBATCH --nodes=1
 
 # Quality metrics of EVERY sorted NATIM unit, from the unfiltered spike files
-# (spikes_KS4/..._spikes_KS4_unfiltered.nix), for SF_unit_filtering_NATIM_HUMAN.
+# (spikes_KS4/..._spikes_KS4_unfiltered.nix), for SF9_unit_filtering_NATIM_HUMAN.
 # Same computation as 02, but written to the submit dataframes, so nothing in
 # ripple_paper_clean_copy/ is changed. 45 (monkey, block) pairs -> --array=0-44.
 

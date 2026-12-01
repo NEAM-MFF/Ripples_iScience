@@ -44,35 +44,35 @@ All plots are produced by the notebooks in `panel_notebooks/`, named by the figu
 | Notebook | Figures produced |
 |---|---|
 | `F1_SF1_hypnograms.ipynb` | Figure 1, Figure S1 |
-| `F1_SF2_ripples.ipynb` | Figure 1, Figure S1 |
-| `SF_single_ripple_examples.ipynb` | Figure S1C (single ripples) |
-| `SF_ripple_robustness.ipynb` | Figure S2 (validation of ripple detection) |
+| `F1_SF1_ripples.ipynb` | Figure 1, Figure S1 |
+| `SF1_single_ripple_examples.ipynb` | Figure S1C (single ripples) |
+| `SF2_ripple_robustness.ipynb` | Figure S2 (validation of ripple detection) |
 | `F2_cell_classif.ipynb` | Figure 2 |
-| `SF_unit_filtering_metrics.ipynb` | Figure S3 (unit filtering, RS) |
-| `SF_cell_classif_gmm.ipynb` | Figure S4 (Gaussian mixture support for the waveform classes) |
-| `SF_unit_firing_patterns.ipynb` | Figure S5 (firing patterns, RS) |
-| `SF_recording_stability.ipynb` | Figure S6 (stability across RS sessions) |
+| `SF3_unit_filtering_metrics.ipynb` | Figure S3 (unit filtering, RS) |
+| `SF4_cell_classif_gmm.ipynb` | Figure S4 (Gaussian mixture support for the waveform classes) |
+| `SF5_unit_firing_patterns.ipynb` | Figure S5 (firing patterns, RS) |
+| `SF6_recording_stability.ipynb` | Figure S6 (stability across RS sessions) |
 | `F3_phase_pref.ipynb` | Figure 3 |
-| `F3_SF3_correlation_examples.ipynb` | Figure 3 |
-| `SF_EC_EO_final.ipynb` | Figure S7 (eyes closed/open comparison) |
+| `F3_correlation_examples.ipynb` | Figure 3 |
+| `SF7_EC_EO.ipynb` | Figure S7 (eyes closed/open comparison) |
 | `SF8_RS_per_monkey.ipynb` | Figure S8 (individual animals) |
 | `F4_NATIM_cell_classif.ipynb` | Figure 4 |
 | `F4_NATIM_phase_pref.ipynb` | Figure 4 |
-| `SF_unit_filtering_NATIM_HUMAN.ipynb` | Figure S9 (unit filtering, NATIM and human) |
-| `SF_unit_firing_patterns_NATIM_HUMAN.ipynb` | Figures S10, S15 (firing patterns, NATIM and human) |
-| `SF5_NATIM_final.ipynb` | Figure S11 (NATIM ripples, comparison with RS eyes open, firing-rate control) |
+| `SF9_unit_filtering_NATIM_HUMAN.ipynb` | Figure S9 (unit filtering, NATIM and human) |
+| `SF10_SF15_unit_firing_patterns_NATIM_HUMAN.ipynb` | Figures S10, S15 (firing patterns, NATIM and human) |
+| `SF11_NATIM.ipynb` | Figure S11 (NATIM ripples, comparison with RS eyes open, firing-rate control) |
 | `F5_neigh_types_graph.ipynb` | Figure 5A (spatial clustering graph) |
-| `F5_SF7_cliques_distribution.ipynb` | Figure 5B |
+| `F5_cliques_distribution.ipynb` | Figure 5B |
 | `F5_spectral_comparison_RS.ipynb` | Figure 5C, D |
 | `F5_model.ipynb` | Figure 5F (LIF population model) |
-| `SF_cortical_space_final.ipynb` | Figures S12, S13 (single units and channel groups in cortical space) |
-| `SF_NATIM_additional_final.ipynb` | Figure S14 (LFP power of Deeper/Shallower channels, phase-aligned spiking in NATIM) |
+| `SF12_SF13_cortical_space.ipynb` | Figures S12, S13 (single units and channel groups in cortical space) |
+| `SF14_NATIM_additional.ipynb` | Figure S14 (LFP power of Deeper/Shallower channels, phase-aligned spiking in NATIM) |
 | `F6_HUMAN_cell_classif.ipynb` | Figure 6 |
 | `F6_HUMAN_phase_pref.ipynb` | Figure 6 |
-| `SF_recording_stability_HUMAN.ipynb` | Figure S16 (stability, human recordings) |
-| `SF_HUMAN_vs_monkey.ipynb` | Figure S17 (human vs macaque) |
+| `SF16_recording_stability_HUMAN.ipynb` | Figure S16 (stability, human recordings) |
+| `SF17_HUMAN_vs_monkey.ipynb` | Figure S17 (human vs macaque) |
 | `SF18_HUMAN_per_subject.ipynb` | Figure S18 (individual human subjects) |
-| `SF_spike_leakage.ipynb` | Figure S19 (phase locking to the ripple band of neighboring electrodes) |
+| `SF19_spike_leakage.ipynb` | Figure S19 (phase locking to the ripple band of neighboring electrodes) |
 | `STATS_nested.ipynb` | statistics — linear mixed models and hierarchical bootstrap (STAR Methods) |
 | `TABLE_unit_counts.ipynb` | unit counts per class and dataset |
 | `aux_shuffle_phase.ipynb` | auxiliary — phase-shuffle null distribution used for the phase-selectivity significance threshold |

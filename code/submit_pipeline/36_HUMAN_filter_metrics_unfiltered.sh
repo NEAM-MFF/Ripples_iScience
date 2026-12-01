@@ -10,7 +10,7 @@
 
 # Quality metrics of EVERY sorted human unit, from the unfiltered spike files
 # ({patient}/spontaneous/spikes/{date}_spikes_unfiltered.nix), for
-# SF_unit_filtering_NATIM_HUMAN. Same computation as 03, written to the submit
+# SF9_unit_filtering_NATIM_HUMAN. Same computation as 03, written to the submit
 # dataframes. 185 recordings (95 Subject 1, 90 Subject 2; the one recording
 # listed twice for Patient2 is computed once) -> --array=0-184.
 

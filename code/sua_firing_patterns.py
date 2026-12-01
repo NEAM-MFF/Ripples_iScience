@@ -45,7 +45,7 @@
 #   FIX window, if at least MIN_ITI_S long.
 #
 # Simple ACG-derived indices (Royer burst index, ACG peak, Pearson autocorrelation, clustering) are
-# computed in the notebooks panel_notebooks/SF_unit_firing_patterns*.ipynb from the stored ACGs, so they
+# computed in the notebooks panel_notebooks/SF5_unit_firing_patterns.ipynb and SF10_SF15_unit_firing_patterns_NATIM_HUMAN.ipynb from the stored ACGs, so they
 # can be changed without rerunning this script.
 #
 # Usage:  python sua_firing_patterns.py RS    $SLURM_ARRAY_TASK_ID     (7 tasks)

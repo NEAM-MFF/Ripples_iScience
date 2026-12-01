@@ -7,7 +7,7 @@
 #SBATCH --nodes=1
 
 # Histograms of the ripple-band envelope, unsmoothed (as stored) and smoothed (as thresholded), per channel and
-# eye state, for the Rayleigh comparison in SF_ripple_robustness (section 6). One job per (monkey, date, V1
+# eye state, for the Rayleigh comparison in SF2_ripple_robustness (section 6). One job per (monkey, date, V1
 # array): 72 jobs, a few minutes each. Needs only the raw RB files and the EC/EO indicators.
 
 source /home/studekat/virt_env/work/bin/activate

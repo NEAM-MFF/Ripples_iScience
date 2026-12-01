@@ -47,9 +47,9 @@ top of `SUA_RS_prop_pkl_create.py`, `SUA_NATIM_prop_pkl_create.py` and
 results are the same either way.
 
 **3. Notebooks.** All notebooks point at the new folders and are saved with their
-outputs. Run `F3_phase_pref`, `SF_EC_EO_final` and `F4_NATIM_phase_pref` before
-`SF5_NATIM_final`, because they write the `testing_NATIM_RS/*.csv` files it reads.
-`SF_cell_classif_gmm` gives the statistical justification of the thresholds (Figure S4).
+outputs. Run `F3_phase_pref`, `SF7_EC_EO` and `F4_NATIM_phase_pref` before
+`SF11_NATIM`, because they write the `testing_NATIM_RS/*.csv` files it reads.
+`SF4_cell_classif_gmm` gives the statistical justification of the thresholds (Figure S4).
 
 ---
 
@@ -87,7 +87,7 @@ bash submit_reviewer_1a.sh
   distributions, event-/random-/delta-triggered spectra and wavelets (`ripple_robustness/`).
   Waits for 27.
 
-Then run `panel_notebooks/SF_ripple_robustness.ipynb`. Its section 1 only needs
+Then run `panel_notebooks/SF2_ripple_robustness.ipynb`. Its section 1 only needs
 `ripple_prop_triggered_spectra/` (steps 13/14, copied from the previous run).
 
 ---
@@ -158,7 +158,7 @@ Reads the filtered spike files and the unit tables (`sua_prop_all`, `sua_prop_al
     sbatch 30_NATIM_firing_patterns.sh     # 45 jobs
 
 Output: `dataframes_new_thresholds/sua_firing_patterns_{RS,NATIM}/monkey{M}_date_{D}.pkl` (one row per unit; ACGs, log-ISI histograms, ISI/burst statistics and the CellExplorer ACG fit per state: All, EC, EO for RS; All for NATIM).
-Figures: `panel_notebooks/SF_unit_firing_patterns.ipynb` (`CONDITIONS = ['RS']`, later `['RS', 'NATIM']`).
+Figures: `panel_notebooks/SF5_unit_firing_patterns.ipynb` (`CONDITIONS = ['RS']`, later `['RS', 'NATIM']`).
 
 ## Running all panel notebooks headless (in parallel, on compute nodes)
 
@@ -166,10 +166,10 @@ Figures: `panel_notebooks/SF_unit_firing_patterns.ipynb` (`CONDITIONS = ['RS']`,
 
 Each notebook is one array task of `31_run_notebook.sh` and is saved in place with its outputs. Put one notebook
 name per line in the list file and set `--array=0-<lines - 1>`. Keep the order of the inputs: `F3_phase_pref`,
-`SF_EC_EO_final` and `F4_NATIM_phase_pref` (after submit 21) before `SF5_NATIM_final`; submits 29/30 (firing
-patterns) before `SF_unit_firing_patterns`.
+`SF7_EC_EO` and `F4_NATIM_phase_pref` (after submit 21) before `SF11_NATIM`; submits 29/30 (firing
+patterns) before `SF5_unit_firing_patterns`.
 Logs: output/31_notebook_<job>_<task>.out/.err; task k is line k+1 of the list file.
 
-## Envelope histograms for the Rayleigh comparison (SF_ripple_robustness, section 6b)
+## Envelope histograms for the Rayleigh comparison (SF2_ripple_robustness, section 6b)
 
     sbatch 32_RS_envelope_hist.sh      # 72 jobs, minutes each; output dataframes_new_thresholds/ripple_robustness/envelope_hist/
