@@ -1,0 +1,563 @@
+data_folder: '/CSNG/Ephys_data/Macaque_data'  # Folder with RS data
+natim_data_folder: '/CSNG/Ephys_data/Macaque_data/TVSD_data'  # Folder with NATIM data
+main_folder: '/CSNG/studekat/ripple_paper_clean_copy'  # Folder with code and dataframes
+human_data_folder: '/CSNG/Ephys_data/Human_data'  # Folder with human patient 3 data
+
+monkeys: ['L','N','F']
+patients: ['Patient2','Patient3']
+
+areas:
+    'L': ['V1','V4','V4','V1','V1','V1','V1','V1','V1','V1','V1','V1','V1','V1','V1','V1']  # not using V2, the authors say it was borderline and we can merge
+    'N': ['V1','V1','V1','V1','None','V1','V1','V1','V4','V4','V4','V4','IT','IT','IT','IT']
+    'F': ['V1','V1','V1','V1','V1','V1','V1','V1','IT','IT','IT','IT','IT','V4','V4','V4'] # last one should be V4
+
+areas_unique:
+    'L': ['V1','V4']
+    'N': ['V1','V4','IT']
+    'F': ['V1','V4','IT']
+
+areas_merged: ['V1','V4','IT']
+
+dates:
+    'L':
+        'RS': ['20170725','20170809','20170810']
+        'OG': ['20180806']
+        'NATIM': []
+    'N':
+        'RS': ['20240719_B1','20240719_B2']
+        'OG': ['20241031_B1']
+        'NATIM': ['20220111_B1','20220111_B2','20220111_B3','20220111_B4','20220111_B5',
+                '20220111_B6','20220111_B7','20220111_B8','20220111_B9','20220111_B10',
+                '20220112_B1','20220112_B2','20220112_B3','20220112_B4','20220112_B5',
+                '20220112_B6','20220112_B7','20220112_B8','20220112_B9','20220112_B10','20220112_B11',
+                '20220113_B1','20220113_B2','20220113_B3','20220113_B4',
+                '20220114_B1','20220114_B2','20220114_B3']  # 28 recordings
+    'F':
+        'RS': ['20240122_B1','20241216_B1']
+        'OG': ['20241031_B1']
+        'NATIM': ['20240112_B1','20240112_B2','20240112_B3','20240112_B4',
+                   '20240115_B1','20240115_B2','20240115_B3','20240115_B4','20240115_B5',
+                   '20240116_B1','20240116_B2','20240116_B3','20240116_B4','20240116_B5',
+                   '20240118_B1','20240118_B2','20240118_B3']  # 17 recordings
+
+times_all_arr: ### in ms
+    'L':
+        'RS':
+             '20170725': [0,1362931]
+             '20170809': [0,1320925]
+             '20170810': [0,1297548]
+        'OG':
+             '20180806': [0,2248483]
+    'N':
+        'RS':
+            '20240719_B1': [0,1233077] #[1705079814223,1705080971900]
+            '20240719_B2': [0,1225607] #[1705081071237,1705082219977]
+        'OG':
+            '20241031_B1': [1714079423288,1714080986517]
+    'F':
+        'RS':
+            '20240122_B1': [0,665041] #[1689605836821,1689606421140]
+            '20241216_B1': [0,621111] #[1718046740672,1718047287600]
+        'OG':
+            '20241031_B1': [1714075965237,1714077569474]
+
+
+#### cell classification variables
+width_intervals: [[0,7],[8,12],[13,90]]  # in 30 kHz sampling rates units, division between narrow, medium and sharp
+first_peak_height:  # height of the first (pre-trough) peak of the z-scored waveform dividing biphasic (shallow, below)
+                    # and triphasic (sharp, at or above) units, per width class; wide units are not divided.
+                    # Boundaries between the two Gaussian-mixture components of H in each class
+                    # (panel_notebooks/aux_cell_classif_bimodality.ipynb). Previously a single value of 1.2 for both.
+    narrow: 1.0
+    medium: 1.2
+select_th: 0.04
+
+final_classes: ['DOWN_narrow_shallow','DOWN_medium_shallow','DOWN_wide','DOWN_narrow_sharp','DOWN_medium_sharp','UP']
+classes_names: ['Narrow Shallow','Medium Shallow','Wide','Narrow Sharp','Medium Sharp','Positive']
+
+layout: 
+    'L_odd':
+            [[39,38,37,36,35,34,33,32],
+            [47,46,45,44,43,42,41,40],
+            [55,54,53,52,51,50,49,48],
+            [63,62,61,60,59,58,57,56],
+            [7,6,5,4,3,2,1,0],
+            [15,14,13,12,11,10,9,8],
+            [23,22,21,20,19,18,17,16],
+            [31,30,29,28,27,26,25,24]]
+    'L_even':
+            [[7,6,5,4,3,2,1,0],
+            [15,14,13,12,11,10,9,8],
+            [23,22,21,20,19,18,17,16],
+            [31,30,29,28,27,26,25,24],
+            [39,38,37,36,35,34,33,32],
+            [47,46,45,44,43,42,41,40],
+            [55,54,53,52,51,50,49,48],
+            [63,62,61,60,59,58,57,56]]
+    'N_odd':
+            [[39,47,55,63,7,15,23,31],
+            [38,46,54,62,6,14,22,30],
+            [37,45,53,61,5,13,21,29],
+            [36,44,52,60,4,12,20,28],
+            [35,43,51,59,3,11,19,27],
+            [34,42,50,58,2,10,18,26],
+            [33,41,49,57,1,9,17,25],
+            [32,40,48,56,0,8,16,24]]
+    'N_even':
+            [[7,15,23,31,39,47,55,63],
+            [6,14,22,30,38,46,54,62],
+            [5,13,21,29,37,45,53,61],
+            [4,12,20,28,36,44,52,60],
+            [3,11,19,27,35,43,51,59],
+            [2,10,18,26,34,42,50,58],
+            [1,9,17,25,33,41,49,57],
+            [0,8,16,24,32,40,48,56]]
+    'F_odd':
+            [[39,47,55,63,7,15,23,31],
+            [38,46,54,62,6,14,22,30],
+            [37,45,53,61,5,13,21,29],
+            [36,44,52,60,4,12,20,28],
+            [35,43,51,59,3,11,19,27],
+            [34,42,50,58,2,10,18,26],
+            [33,41,49,57,1,9,17,25],
+            [32,40,48,56,0,8,16,24]]
+    'F_even':
+            [[7,15,23,31,39,47,55,63],
+            [6,14,22,30,38,46,54,62],
+            [5,13,21,29,37,45,53,61],
+            [4,12,20,28,36,44,52,60],
+            [3,11,19,27,35,43,51,59],
+            [2,10,18,26,34,42,50,58],
+            [1,9,17,25,33,41,49,57],
+            [0,8,16,24,32,40,48,56]]
+
+#### with respect to the rows of the data array
+#    'L': [[39,38,37,36,35,34,33,32],
+#            [47,46,45,44,43,42,41,40],
+#            [55,54,53,52,51,50,49,48],
+#            [63,62,61,60,59,58,57,56],
+#            [7,6,5,4,3,2,1,0],
+#            [15,14,13,12,11,10,9,8],
+#            [23,22,21,20,19,18,17,16],
+#            [31,30,29,28,27,26,25,24]]
+#    'N': [[39,47,55,63,7,15,23,31],
+#            [38,46,54,62,6,14,22,30],
+#            [37,45,53,61,5,13,21,29],
+#            [36,44,52,60,4,12,20,28],
+#            [35,43,51,59,3,11,19,27],
+#            [34,42,50,58,2,10,18,26],
+#            [33,41,49,57,1,9,17,25],
+#            [32,40,48,56,0,8,16,24]]
+#    'F': [[39,47,55,63,7,15,23,31], ### the same as in N
+#            [38,46,54,62,6,14,22,30],
+#            [37,45,53,61,5,13,21,29],
+#            [36,44,52,60,4,12,20,28],
+#            [35,43,51,59,3,11,19,27],
+#            [34,42,50,58,2,10,18,26],
+#            [33,41,49,57,1,9,17,25],
+#            [32,40,48,56,0,8,16,24]]
+
+colors_monkeys: 
+        'L': 'cornflowerblue'
+        'N': 'palevioletred'
+        'F': 'darkorange'
+
+colors_areas: 
+        'V1': 'cadetblue'
+        'V4': 'indianred'
+        'IT': 'sandybrown'
+
+colors_class:
+         'DOWN_narrow_shallow': 'maroon'
+         'DOWN_narrow_sharp': 'red'
+         'DOWN_medium_shallow': 'darkorange'
+         'DOWN_medium_sharp': 'gold'
+         'DOWN_wide': 'tab:blue'
+         'UP': 'green'
+
+colors_width:
+        'narrow': 'tab:red'
+        'medium': 'orange'
+        'wide': 'tab:blue'
+
+dates_human:
+    'Patient3':   
+        [ #'Patient3_2023_01_31_spontaneous_0002', 
+        'Patient3_2023_03_06_spontaneous_initial0017',
+        'Patient3_2023_01_31_spontaneous_final0004',                                    
+        #'Patient3_2023_03_07_spontaneous_10min0017',
+        #'Patient3_2023_01_31_spontaneous_refC0003',                                     
+        'Patient3_2023_03_07_spontaneous_final0035',
+        'Patient3_2023_02_01_spontaneous_final0011',                                     
+        'Patient3_2023_03_07_spontaneous_initial0017',
+        #'Patient3_2023_02_01_spontaneous_refA_0005',                                      
+        'Patient3_2023_03_08_spontaneous_final0017',
+        #'Patient3_2023_02_01_spontaneous_refC_0004',                             
+        'Patient3_2023_03_08_spontaneous_initial0017',
+        #'Patient3_2023_02_02_spontaneous_10min0005',                                      
+        'Patient3_2023_03_09_spontaneous_initial0017',
+        #'Patient3_2023_02_02_spontaneous_better_connection_of_electrodes0004',            
+        'Patient3_2023_03_10_spontaneous_final0020',
+        'Patient3_2023_02_02_spontaneous_final0006',                                     
+        'Patient3_2023_03_10_spontaneous_initial0017',
+        'Patient3_2023_02_02_spontaneous_initial_0005',                               
+        #'Patient3_2023_03_13_spontaneous_Neuron_electrode700017',
+        #'Patient3_2023_02_03_spontaneous_5min0005',                                        
+        #'Patient3_2023_03_13_spontaneous_awake0028',
+        'Patient3_2023_02_03_spontaneous_initial_0004',                                  
+        'Patient3_2023_03_13_spontaneous_initial0017',
+        'Patient3_2023_02_07_spontaneous_initial0016',                                    
+        #'Patient3_2023_03_13_spontaneous_sleeping0026',
+        #'Patient3_2023_02_07_spontaneous_strange_activity0020',                          
+        #'Patient3_2023_03_13_spontaneous_sleeping_pt20027',
+        'Patient3_2023_02_08_spontaneous_final0017',                                   
+        'Patient3_2023_03_14_spontaneous_final0018',
+        'Patient3_2023_02_08_spontaneous_initial0017',                                     
+        'Patient3_2023_03_14_spontaneous_initial0017',
+        #'Patient3_2023_02_08_spontaneous_refC0017',                                       
+        'Patient3_2023_03_15_spontaneous_final0017',
+        'Patient3_2023_02_09_spontaneous_final0026',                                      
+        'Patient3_2023_03_15_spontaneous_initial0017',
+        #'Patient3_2023_02_09_spontaneous_final_cleanvisualfield_0027',                   
+        #'Patient3_2023_03_16_spontaneous_10min0021',
+        #'Patient3_2023_02_09_spontaneous_final_cleanvisualfield_largeneuronrecovery0028',
+        'Patient3_2023_03_16_spontaneous_initial0017',
+        'Patient3_2023_02_09_spontaneous_initial_0017',                                
+        #'Patient3_2023_03_16_spontaneous_open_eyes_10_min0022',
+        #'Patient3_2023_02_09_spontaneous_strange_0025',                                   
+        'Patient3_2023_03_17_spontaneous_final0031',
+        'Patient3_2023_02_13_spontaneous_final0059',                                   
+        'Patient3_2023_03_17_spontaneous_initial0018',
+        'Patient3_2023_02_13_spontaneous_initial_0017',                                 
+        'Patient3_2023_03_20_spontaneous_final0035',
+        'Patient3_2023_02_14_spontaneous_final_15min0050',                            
+        'Patient3_2023_03_20_spontaneous_initial0017',
+        'Patient3_2023_02_14_spontaneous_initial0017',                                    
+        'Patient3_2023_03_20_spontaneous_initial_20018',
+        'Patient3_2023_02_15_spontaneous_final0018',                                    
+        'Patient3_2023_03_22_spontaneous_final0019',
+        'Patient3_2023_02_15_spontaneous_initial0017',                                 
+        'Patient3_2023_03_22_spontaneous_initial0017',
+        'Patient3_2023_02_16_spontaneous_final0151',                                     
+        'Patient3_2023_03_24_spontaneous_final0019',
+        'Patient3_2023_02_16_spontaneous_initial0017',                                  
+        'Patient3_2023_03_24_spontaneous_initial0017',
+        #'Patient3_2023_02_16_spontaneous_perception0038',                                 
+        'Patient3_2023_03_27_spontaneous_initial0017',
+        #'Patient3_2023_02_16_spontaneous_perception_20039',                           
+        'Patient3_2023_03_28_spontaneous_final0033',
+        'Patient3_2023_02_17_spontaneous_final0054',                                   
+        'Patient3_2023_03_28_spontaneous_initial0017',
+        'Patient3_2023_02_17_spontaneous_initial0017',                                 
+        'Patient3_2023_03_29_spontaneous_final0017',
+        'Patient3_2023_02_21_spontaneous_final0030',                                    
+        'Patient3_2023_03_29_spontaneous_initial0017',
+        'Patient3_2023_02_21_spontaneous_initial0017',                                
+        'Patient3_2023_03_30_spontaneous_final0026',
+        #'Patient3_2023_02_22_spontaneous_10min0017',                                     
+        #'Patient3_2023_03_30_spontaneous_final_eye_closed0027',
+        #'Patient3_2023_02_22_spontaneous_10min_20018',                                   
+        'Patient3_2023_03_30_spontaneous_initial0017',
+        #'Patient3_2023_02_22_spontaneous_10min_30017',                                    
+        #'Patient3_2023_03_30_spontaneous_initial_eye_closed0018',
+        #'Patient3_2023_02_22_spontaneous_10min_430018',                                   
+        'Patient3_2023_03_31_spontaneous_final0034',
+        #'Patient3_2023_02_22_spontaneous_10min_5430019',                                  
+        'Patient3_2023_03_31_spontaneous_initial0017',
+        #'Patient3_2023_02_22_spontaneous_10min_65430020',                                 
+        'Patient3_2023_04_05_spontaneous_final0039',
+        #'Patient3_2023_02_22_spontaneous_10min_765430021',                                
+        'Patient3_2023_04_05_spontaneous_initial0017',
+        #'Patient3_2023_02_22_spontaneous_10min_8765430022',                                
+        'Patient3_2023_04_06_spontaneous_final0030',
+        #'Patient3_2023_02_22_spontaneous_10min_9765430023',                               
+        'Patient3_2023_04_06_spontaneous_initial0017',
+        'Patient3_2023_02_22_spontaneous_initial0017',                                     
+        'Patient3_2023_04_12_spontaneous_final0073',
+        'Patient3_2023_02_23_spontaneous_final0054',                                       
+        'Patient3_2023_04_12_spontaneous_initial0017',
+        'Patient3_2023_02_23_spontaneous_initial0017',                                   
+        'Patient3_2023_04_13_spontaneous_final0046',
+        'Patient3_2023_02_24_spontaneous_final0098',                                       
+        'Patient3_2023_04_13_spontaneous_initial0017',
+        'Patient3_2023_02_24_spontaneous_initial0017',                                   
+        'Patient3_2023_04_18_spontaneous_final0022',
+        'Patient3_2023_02_27_spontaneous_final0052',                                      
+        'Patient3_2023_04_18_spontaneous_initial0017',
+        'Patient3_2023_02_27_spontaneous_initial0017',                                   
+        'Patient3_2023_04_19_spontaneous_final0051',
+        'Patient3_2023_02_28_spontaneous_final0055',                                     
+        'Patient3_2023_04_19_spontaneous_initial0017',
+        'Patient3_2023_02_28_spontaneous_initial0017',                                  
+        'Patient3_2023_04_20_spontaneous_final0059',
+        'Patient3_2023_03_01_spontaneous_final0030',                                   
+        'Patient3_2023_04_20_spontaneous_initial0017',
+        'Patient3_2023_03_01_spontaneous_initial0017',                                  
+        'Patient3_2023_04_21_spontaneous_final0059',
+        'Patient3_2023_03_02_spontaneous_final0017',                                      
+        'Patient3_2023_04_21_spontaneous_initial0017',
+        'Patient3_2023_03_02_spontaneous_initial0017',                                    
+        'Patient3_2023_04_24_spontaneous_final0039',
+        'Patient3_2023_03_03_spontaneous_final0018',                                    
+        'Patient3_2023_04_24_spontaneous_initial0017',
+        'Patient3_2023_03_03_spontaneous_initial0017',                                   
+        'Patient3_2023_04_25_spontaneous_final0030',
+        'Patient3_2023_03_06_spontaneous_final0036',                                     
+        'Patient3_2023_04_25_spontaneous_initial0017'
+        ]
+    'Patient2': [
+        'Patient2_2022_07_01_spontaneous_after_1',
+        'Patient2_2022_07_26_spontaneous_after',   
+        'Patient2_2022_09_13_spontaneous_after',
+        'Patient2_2022_07_01_spontaneous_after_2',   
+        'Patient2_2022_07_26_spontaneous_before',   
+        'Patient2_2022_09_13_spontaneous_beforeimp', 
+        #'Patient2_2022_07_01_spontaneous_afterbars',   
+        'Patient2_2022_07_27_spontaneous_before',      
+        'Patient2_2022_09_15_spontaneous_after', 
+        'Patient2_2022_07_01_spontaneous_before',    
+        'Patient2_2022_07_27_spontaneous_beforeimp',   
+        'Patient2_2022_09_15_spontaneous_beforeimp', 
+        #'Patient2_2022_07_01_spontaneous_before',      
+        'Patient2_2022_07_29_spontaneous_before',      
+        'Patient2_2022_09_19_spontaneous_before', 
+        'Patient2_2022_07_01_spontaneous_beforeimp',   
+        'Patient2_2022_07_29_spontaneous_beforeimp',   
+        'Patient2_2022_09_19_spontaneous_beforeimp', 
+        'Patient2_2022_07_04_spontaneous_before_1',    
+        'Patient2_2022_08_01_spontaneous_after',      
+        'Patient2_2022_09_21_spontaneous_before', 
+        'Patient2_2022_07_04_spontaneous_before_2',   
+        'Patient2_2022_08_01_spontaneous_beforeimp',   
+        'Patient2_2022_09_21_spontaneous_beforeimp', 
+        'Patient2_2022_07_04_spontaneous_beforeimp',   
+        'Patient2_2022_08_02_spontaneous_after',       
+        'Patient2_2022_09_22_spontaneous_after', 
+        'Patient2_2022_07_05_spontaneous_after',       
+        'Patient2_2022_08_02_spontaneous_beforeimp',   
+        'Patient2_2022_09_22_spontaneous_before', 
+        'Patient2_2022_07_05_spontaneous_beforeimp',   
+        'Patient2_2022_08_03_spontaneous_after',       
+        'Patient2_2022_09_22_spontaneous_beforeimp', 
+        'Patient2_2022_07_08_spontaneous_after',       
+        'Patient2_2022_08_03_spontaneous_beforeimp',   
+        'Patient2_2022_09_26_spontaneous_beforeimp', 
+        'Patient2_2022_07_08_spontaneous_beforeimp',   
+        'Patient2_2022_08_04_spontaneous_after',       
+        'Patient2_2022_09_27_spontaneous_after',
+        'Patient2_2022_07_11_spontaneous_after',       
+        'Patient2_2022_08_04_spontaneous_before',      
+        'Patient2_2022_09_27_spontaneous_beforeimp', 
+        'Patient2_2022_07_11_spontaneous_before',      
+        'Patient2_2022_08_04_spontaneous_beforeimp',   
+        'Patient2_2022_09_28_spontaneous_after', 
+        'Patient2_2022_07_11_spontaneous_beforeimp',   
+        'Patient2_2022_08_05_spontaneous_after',      
+        'Patient2_2022_09_28_spontaneous_beforeimp', 
+        'Patient2_2022_07_12_spontaneous_after',       
+        'Patient2_2022_08_05_spontaneous_beforeimp',   
+        'Patient2_2022_09_29_spontaneous_after', 
+        'Patient2_2022_07_12_spontaneous_before_1',   
+        'Patient2_2022_08_23_spontaneous_after',       
+        #'Patient2_2022_09_29_spontaneous_aftermoving', 
+        'Patient2_2022_07_12_spontaneous_before_2',   
+        'Patient2_2022_08_23_spontaneous_beforeimp',   
+        #'Patient2_2022_09_29_spontaneous_afterstand', 
+        #'Patient2_2022_07_12_spontaneous_sleep',      
+        'Patient2_2022_08_24_spontaneous_after',       
+        'Patient2_2022_09_29_spontaneous_beforeimp',
+        'Patient2_2022_07_13_spontaneous_after',     
+        'Patient2_2022_08_24_spontaneous_beforeimp', 
+        'Patient2_2022_10_03_spontaneous_after',       
+        'Patient2_2022_07_13_spontaneous_beforeimp',  
+        'Patient2_2022_08_29_spontaneous_after',      
+        'Patient2_2022_10_03_spontaneous_beforeimp', 
+        'Patient2_2022_07_18_spontaneous_after',      
+        'Patient2_2022_08_29_spontaneous_beforeimp',  
+        'Patient2_2022_10_06_spontaneous_after',
+        'Patient2_2022_07_18_spontaneous_before',     
+        'Patient2_2022_08_30_spontaneous_after',     
+        'Patient2_2022_10_06_spontaneous_beforeimp',
+        'Patient2_2022_07_18_spontaneous_beforeimp', 
+        'Patient2_2022_08_30_spontaneous_beforeimp',  
+        'Patient2_2022_10_07_spontaneous_after_1', 
+        'Patient2_2022_07_19_spontaneous_after',    
+        'Patient2_2022_08_31_spontaneous_after',     
+        'Patient2_2022_10_07_spontaneous_beforeimp', 
+        'Patient2_2022_07_19_spontaneous_before',      
+        'Patient2_2022_08_31_spontaneous_beforeimp',  
+        'Patient2_2022_10_10_spontaneous_after',
+        'Patient2_2022_07_19_spontaneous_beforeimp', 
+        'Patient2_2022_09_05_spontaneous_after',   
+        'Patient2_2022_10_10_spontaneous_before', 
+        'Patient2_2022_07_20_spontaneous_after',      
+        'Patient2_2022_09_05_spontaneous_beforeimp', 
+        'Patient2_2022_10_10_spontaneous_beforeimp',
+        'Patient2_2022_07_20_spontaneous_before',     
+        'Patient2_2022_09_06_spontaneous_beforeimp', 
+        'Patient2_2022_10_11_spontaneous_after', 
+        'Patient2_2022_07_20_spontaneous_beforeimp', 
+        'Patient2_2022_09_07_spontaneous_beforeimp',
+        'Patient2_2022_10_11_spontaneous_before',
+        'Patient2_2022_07_21_spontaneous_beforeimp',  
+        'Patient2_2022_09_12_spontaneous_after',     
+        'Patient2_2022_10_11_spontaneous_beforeimp', 
+        'Patient2_2022_07_25_spontaneous_after',   
+        'Patient2_2022_09_12_spontaneous_before_2', 
+        'Patient2_2022_07_25_spontaneous_beforeimp',  
+        'Patient2_2022_09_12_spontaneous_before'
+        ]
+    'Patient4': [
+        #'2024_02_20_spontaneous_0008',             
+        '2024_03_26_spontaneous_initial0017',      
+        #'2024_05_07_spontaneous_eyes_open0017',
+        #'2024_02_20_spontaneous_0009',             
+        '2024_03_27_spontaneous_final0017',          
+        '2024_05_07_spontaneous_final0026',
+        '2024_02_20_spontaneous_final0020',      
+        '2024_03_27_spontaneous_initial0017',         
+        '2024_05_07_spontaneous_initial0017',
+        '2024_02_20_spontaneous_initial0007',      
+        '2024_04_02_spontaneous_final0076',           
+        '2024_05_08_spontaneous_final0020',
+        '2024_02_21_spontaneous_final0040',        
+        '2024_04_02_spontaneous_initial0018',          
+        #'2024_05_08_spontaneous_initial_eye_close0018',
+        '2024_02_21_spontaneous_initial0007',        
+        '2024_04_03_spontaneous_final0044',         
+        #'2024_05_08_spontaneous_initial_eye_open0017',
+        '2024_02_22_spontaneous_final0059',         
+        '2024_04_03_spontaneous_initial0017',           
+        '2024_05_09_spontaneous_initial0017',
+        '2024_02_22_spontaneous_initial0007',       
+        '2024_04_04_spontaneous_final0017',            
+        #'2024_05_10_spontaneous_eye_closed0018',
+        '2024_02_23_spontaneous_final0027',      
+        '2024_04_04_spontaneous_initial0017',           
+        #'2024_05_10_spontaneous_eye_open0017',
+        '2024_02_23_spontaneous_initial0017',      
+        '2024_04_05_spontaneous_final0017',            
+        '2024_05_13_spontaneous_final0024',
+        '2024_02_26_spontaneous_final0019',       
+        '2024_04_05_spontaneous_initial0017',          
+        #'2024_05_13_spontaneous_initial_eye_close0018',
+        '2024_02_26_spontaneous_initial0017',        
+        '2024_04_09_spontaneous_final0021',           
+        #'2024_05_13_spontaneous_initial_eye_open0017',
+        '2024_02_27_spontaneous_final0021',         
+        '2024_04_09_spontaneous_initial0017',       
+        #'2024_05_14_spontaneous_eye_close0035',
+        '2024_02_27_spontaneous_initial0017',   
+        #'2024_04_10_spontaneous_0017',              
+        #'2024_05_14_spontaneous_eye_open0034',
+        #'2024_02_28_spontaneous_5min0022',      
+        '2024_04_10_spontaneous_final0032',       
+        #'2024_05_14_spontaneous_initial_eye_closed0018',
+        '2024_02_28_spontaneous_final0038',       
+        '2024_04_10_spontaneous_initial0017',         
+        #'2024_05_14_spontaneous_initial_eye_open0017',
+        '2024_02_28_spontaneous_initial0017',     
+        '2024_04_11_spontaneous_final0017',           
+        '2024_05_15_spontaneous_final0083',
+        '2024_02_29_spontaneous_final0040',        
+        '2024_04_11_spontaneous_initial0017',         
+        '2024_05_15_spontaneous_initial0017',
+        '2024_02_29_spontaneous_initial0017',     
+        '2024_04_12_spontaneous_final0027',            
+        '2024_05_16_spontaneous_final0023',
+        '2024_03_01_spontaneous_final0037',      
+        '2024_04_12_spontaneous_initial0017',          
+        '2024_05_16_spontaneous_initial0017',
+        '2024_03_01_spontaneous_initial0017',     
+        '2024_04_15_spontaneous_final0020',            
+        '2024_05_17_spontaneous_final0022',
+        '2024_03_04_spontaneous_final0044',        
+        '2024_04_15_spontaneous_initial0017',        
+        '2024_05_17_spontaneous_initial0017',
+        '2024_03_04_spontaneous_initial0017',       
+        #'2024_04_16_spontaneous_10min0033',       
+        '2024_05_20_spontaneous_final0019',
+        #'2024_03_05_spontaneous_10min0017',    
+        '2024_04_16_spontaneous_initial0017',          
+        '2024_05_20_spontaneous_initial0017',
+        '2024_03_05_spontaneous_final0017',       
+        '2024_04_17_spontaneous_final',           
+        '2024_05_21_spontaneous_final0028',
+        '2024_03_05_spontaneous_initial0017',    
+        '2024_04_17_spontaneous_initial0017',        
+        '2024_05_21_spontaneous_initial0018',
+        '2024_03_06_spontaneous_final0060',        
+        '2024_04_18_spontaneous_initial0017',         
+        '2024_05_21_spontaneous_standing0027',
+        '2024_03_06_spontaneous_initial0017',      
+        '2024_04_19_spontaneous_final0029',             
+        #'2024_05_21_spontaneous_walking0026',
+        #'2024_03_07_spontaneous_10min0018',    
+        '2024_04_22_spontaneous_final0022',           
+        '2024_05_22_spontaneous_final0022',
+        '2024_03_07_spontaneous_final0062',        
+        '2024_04_22_spontaneous_initial0017',        
+        '2024_05_22_spontaneous_initial0017',
+        '2024_03_07_spontaneous_initial0017',   
+        '2024_04_23_spontaneous_final0019',          
+        '2024_05_24_spontaneous_final0022',
+        '2024_03_08_spontaneous_final0017',         
+        '2024_04_23_spontaneous_initial0017',      
+        '2024_05_24_spontaneous_initial0017',
+        '2024_03_08_spontaneous_initial0017',   
+        '2024_04_24_spontaneous_final0019',          
+        '2024_05_27_spontaneous_final0036',
+        '2024_03_11_spontaneous_final0038',       
+        '2024_04_24_spontaneous_initial0017',       
+        '2024_05_27_spontaneous_initial0017',
+        '2024_03_11_spontaneous_initial0017',        
+        '2024_04_25_spontaneous_initial0017',       
+        '2024_05_28_spontaneous_final0088',
+        '2024_03_13_spontaneous_final0033',       
+        '2024_04_25_spontaneous_initial0020',          
+        '2024_05_28_spontaneous_initial0017',
+        '2024_03_13_spontaneous_initial0017',     
+        #'2024_04_26_spontaneous_2_min0021',           
+        '2024_05_29_spontaneous_final0024',
+        '2024_03_14_spontaneous_final0017',          
+        '2024_04_26_spontaneous_initial0017',        
+        '2024_05_29_spontaneous_initial0017',
+        '2024_03_14_spontaneous_initial0017',    
+        '2024_04_29_spontaneous_initial0017',        
+        '2024_05_30_spontaneous_final0046',
+        '2024_03_20_spontaneous_final0017',       
+        '2024_04_30_spontaneous_final0035',          
+        '2024_05_30_spontaneous_initial0017',
+        '2024_03_20_spontaneous_initial0017',       
+        '2024_04_30_spontaneous_initial0017',         
+        '2024_05_31_spontaneous_initial0017',
+        '2024_03_21_spontaneous_final0017',        
+        '2024_05_02_spontaneous_final0020',         
+        '2024_06_03_spontaneous_final0089',
+        '2024_03_21_spontaneous_initial0017',      
+        '2024_05_02_spontaneous_initial0017',          
+        '2024_06_03_spontaneous_initial0017',
+        #'2024_03_22_spontaneous_after_smoking0017',  
+        '2024_05_03_spontaneous_final0022',           
+        '2024_06_04_spontaneous_final0017',
+        '2024_03_22_spontaneous_final0029',   
+        '2024_05_03_spontaneous_initial0017',      
+        '2024_06_04_spontaneous_initial0017',
+        '2024_03_22_spontaneous_initial0017',       
+        '2024_05_06_spontaneous_final0065',          
+        #'2024_06_04_spontaneous_waiitng0017',
+        '2024_03_25_spontaneous_final',           
+        '2024_05_06_spontaneous_initial0017',           
+        '2024_06_05_spontaneous_final0020',
+        '2024_03_25_spontaneous_initial0017',     
+        #'2024_05_07_spontaneous_eye_closed_fnirs0018',
+        '2024_06_05_spontaneous_initial0017',
+        #'2024_03_26_spontaneous_10min0017',      
+        #'2024_05_07_spontaneous_eye_open_fnirs0017',
+        '2024_03_26_spontaneous_final0022',        
+        #'2024_05_07_spontaneous_eyes_closed0018'
+        ]
+
+
+
+

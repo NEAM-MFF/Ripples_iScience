@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Code for: Cell-type-specific coupling of single-unit spikes to cortical ripples conserved across macaque and human V1"
+type: software
+license: MIT
+repository-code: "https://github.com/NEAM-MFF/Ripples_iScience"
+authors:
+  - given-names: Katarína
+    family-names: Studeničová
+    affiliation: "Faculty of Mathematics and Physics, Charles University"
+  - given-names: Aitor
+    family-names: Morales-Gregorio
+    affiliation: "Faculty of Mathematics and Physics, Charles University"
+  - given-names: Antonio
+    family-names: Lozano
+    affiliation: "Netherlands Institute for Neuroscience"
+  - given-names: Xing
+    family-names: Chen
+    affiliation: "Netherlands Institute for Neuroscience; University of Pittsburgh"
+  - given-names: Cristina
+    family-names: Soto-Sánchez
+    affiliation: "Bioengineering Institute, University Miguel Hernandez"
+  - given-names: Eduardo
+    family-names: Fernandez
+    affiliation: "Bioengineering Institute, University Miguel Hernandez"
+  - given-names: Paolo
+    family-names: Papale
+    affiliation: "Netherlands Institute for Neuroscience; University of Parma"
+  - given-names: Karolína
+    family-names: Korvasová
+    affiliation: "Faculty of Mathematics and Physics, Charles University"
+    email: karolina.korvasova@matfyz.cuni.cz
+identifiers:
+  - type: doi
+    value: "10.12751/g-node.xg19b5"
+    description: "Dataset used in the project (G-Node)"
+preferred-citation:
+  type: article
+  title: "Cell-type-specific coupling of single-unit spikes to cortical ripples conserved across macaque and human V1"
+  journal: iScience
+  authors:
+    - given-names: Katarína
+      family-names: Studeničová
+    - given-names: Aitor
+      family-names: Morales-Gregorio
+    - given-names: Antonio
+      family-names: Lozano
+    - given-names: Xing
+      family-names: Chen
+    - given-names: Cristina
+      family-names: Soto-Sánchez
+    - given-names: Eduardo
+      family-names: Fernandez
+    - given-names: Paolo
+      family-names: Papale
+    - given-names: Karolína
+      family-names: Korvasová
