@@ -1,5 +1,7 @@
 # Cell-type-specific coupling of single-unit spikes and cortical ripples in macaque and human V1
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24746520.svg)](https://doi.org/10.5281/zenodo.24746520)
+
 Analysis of high-frequency ripple-band oscillations in macaque and human V1, their relationship to single-unit spiking, and the mechanisms underlying their generation.
 
 This repository contains the code of the paper after revisions (iScience). The code of the originally submitted version is in https://github.com/NEAM-MFF/Ripples_project.
@@ -7,6 +9,8 @@ This repository contains the code of the paper after revisions (iScience). The c
 Preprint describing the project: https://doi.org/10.64898/2026.07.02.736041
 
 Dataset used in the project: https://doi.org/10.12751/g-node.xg19b5
+
+Archived code (Zenodo): https://doi.org/10.5281/zenodo.24746520
 
 
 ## Repository layout

@@ -32,6 +32,9 @@ authors:
     email: karolina.korvasova@matfyz.cuni.cz
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.24746520"
+    description: "Archived code (Zenodo, all versions)"
+  - type: doi
     value: "10.12751/g-node.xg19b5"
     description: "Dataset used in the project (G-Node)"
 preferred-citation:
